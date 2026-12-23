@@ -1,0 +1,130 @@
+{
+  "Template_Filename": "Wood_##WOODTYPE##_Simple_Table",
+  "TranslationProperties": {
+    "Name": "myewkea-wood.items.Wood_##WOODTYPE##_Simple_Table.name"
+  },
+  "Recipe": {
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_##WOODTYPE##_Planks",
+        "Quantity": 4
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Builders",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "Advanced"
+        ]
+      }
+    ],
+    "OutputQuantity": 1
+  },
+  "BlockType": {
+    "ParticleColor": "##COLOR##",
+    "TextureComputedColor": "##COLOR##",
+    "DrawType": "Model",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Wood/##WOODTYPE##/Simple/Wood_##WOODTYPE##_Simple_Table.png"
+      }
+    ],
+    "CustomModel": "Blocks/Furniture/Simple/Simple_Table.blockymodel",
+    "Material": "Solid",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "BlockParticleSetId": "Wood",
+    "Supporting": {
+      "Up": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "ConnectedBlockRuleSet": {
+      "Type": "CustomTemplate",
+      "TemplateShapeAssetId": "Simple_Table",
+      "TemplateShapeBlockPatterns": {
+        "Default": "Wood_##WOODTYPE##_Simple_Table",
+        "N": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_N",
+        "E": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_E",
+        "S": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_S",
+        "W": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_W",
+        "NE": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_NE",
+        "NW": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_NW",
+        "SE": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_SE",
+        "SW": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_SW",
+        "NS": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_Center",
+        "EW": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_Center",
+        "NSE": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_Center",
+        "NSW": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_Center",
+        "NEW": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_Center",
+        "SEW": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_Center",
+        "NESW": "*Wood_##WOODTYPE##_Simple_Table_State_Definitions_Center"
+      }
+    },
+    "State": {
+      "Definitions": {
+        "N": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_N.blockymodel"
+        },
+        "E": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_E.blockymodel"
+        },
+        "S": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_S.blockymodel"
+        },
+        "W": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_W.blockymodel"
+        },
+        "NE": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_NE.blockymodel"
+        },
+        "NW": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_NW.blockymodel"
+        },
+        "SE": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_SE.blockymodel"
+        },
+        "SW": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_SW.blockymodel"
+        },
+        "Center": {
+          "CustomModel": "Blocks/Furniture/Simple/Simple_Table/Simple_Table_Center.blockymodel"
+        }
+      }
+    },
+    "Flags": {
+      "IsStackable": true
+    },
+    "VariantRotation": "Wall"
+  },
+  "ResourceTypes": [
+    {
+      "Id": "Fuel"
+    },
+    {
+      "Id": "Charcoal"
+    }
+  ],
+  "IconProperties": {
+    "Scale": 0.5882300138473511,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -13.5
+    ]
+  },
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 9999
+}
