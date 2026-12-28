@@ -11,16 +11,32 @@ import java.nio.file.Paths;
 public class Main {
     public Main() { }
 
-    public static final String templatesDir = new File("files/templates").getAbsoluteFile().toString();
-    public static final String templateValuesDir = new File("files/template_values").getAbsoluteFile().toString();
-    public static final String generatedDir = new File("files/generated").getAbsoluteFile().toString();
+    public static String templatesDir;
+    public static String templateValuesDir;
+    public static String generatedDir;
 
     static void main() throws IOException {
+        //grab our config json object or generate it if it does not exist
+        File config = new File("config.json").getAbsoluteFile();
+        if(!config.exists()){
+            JSONObject newConfig = new JSONObject();
+            newConfig.put("templates_filepath", "");
+            newConfig.put("template_values_filepath", "");
+            newConfig.put("gemerated_files_filepath", "");
+            WriteJson(newConfig.toJSONString(), config.getAbsolutePath());
+        }
+        JSONObject configJson = ReadJson(config.getAbsolutePath());
+        templatesDir = configJson.get("templates_filepath").toString();
+        templateValuesDir = configJson.get("template_values_filepath").toString();
+        generatedDir = configJson.get("gemerated_files_filepath").toString();
+
+        //Grab json objects of our templates and template values
         Object[] templateValuesPaths = Files.find(Path.of(templateValuesDir), Integer.MAX_VALUE,
                 (_, attributes) -> attributes.isRegularFile()).toArray();
         Object[] templatePaths = Files.find(Path.of(templatesDir), Integer.MAX_VALUE,
                 (_, attributes) -> attributes.isRegularFile()).toArray();
 
+        //go through every template path for every template value and generate our files
         for(Object templateValuesPath : templateValuesPaths){
             for(Object templatePath : templatePaths){
                 String shortPath = templatePath.toString().replace(templatesDir, "");
@@ -52,7 +68,6 @@ public class Main {
     }
     static void WriteJson(String jsonString, String dir){
         try (FileWriter file = new FileWriter(dir)) {
-
 
             file.write(jsonString);
             file.flush();

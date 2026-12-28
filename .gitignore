@@ -41,3 +41,4 @@ build/
 Datagen-1.0-jar-with-dependencies.jar
 *.jar
 *.jar
+config.json
