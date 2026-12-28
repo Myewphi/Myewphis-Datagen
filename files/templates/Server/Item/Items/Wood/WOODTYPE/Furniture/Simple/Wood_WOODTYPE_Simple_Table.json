@@ -3,6 +3,8 @@
   "TranslationProperties": {
     "Name": "myewkea-wood.items.Wood_##WOODTYPE##_Simple_Table.name"
   },
+  "Icon": "Icons/ItemsGenerated/Wood_##WOODTYPE##_Simple_Table.png",
+  "FuelQuality": 6.0,
   "Recipe": {
     "Input": [
       {
