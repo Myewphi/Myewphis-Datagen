@@ -9,3 +9,5 @@ Somewhat more detailed explanation of what's going on:
 - Template Values
   - A collection of keys to replace and values to replace them with. Multiple template value files can be made, with each template values file being run through in turn when generating new files. Any template values file can use any string as a key for replacements, and you do not need each file to list the same keys as other files!
   - For example; "WOODTYPE": "Redwood" would replace all instances of WOODTYPE with Redwood.
+
+No AI has been used in this project, or will ever be used in this project.
