@@ -35,10 +35,6 @@ public class Main {
         }
     }
 
-    static void LoadConfigs(){
-
-    }
-
     static JSONObject ReadJson(String dir){
         try {
 
@@ -56,42 +52,55 @@ public class Main {
 
         return null;
     }
-
-    static void WriteJson(JSONObject templateValues, String dir) throws IOException {
-        //cut template values out of template string
-        String jsonString = ReadJson(templatesDir + dir).toJSONString();
-        jsonString = jsonString.replace("\\/", "/");
-        String[] splits = jsonString.split("#{2}");
-
-        //apply template value replacements to json string
-        String newJsonString = "";
-        for(String str : splits){
-            String newString = str;
-            if(templateValues.containsKey(str)){
-                newString = templateValues.get(str).toString();
-            }
-            newJsonString = newJsonString.concat(newString);
-        }
-
-        //apply template value replacements to filepath
-        String newDir = generatedDir + dir;
-        for(Object key : templateValues.keySet().toArray()){
-            newDir = newDir.replace(key.toString(), templateValues.get(key).toString());
-        }
-
-        //create directory path to new file if directory does not exist
-        String pathWithoutFilename = newDir.substring(0, newDir.lastIndexOf("\\"));
-        Files.createDirectories(Paths.get(pathWithoutFilename));
-
-        //write new file
-        try (FileWriter file = new FileWriter(newDir)) {
+    static void WriteJson(String jsonString, String dir){
+        try (FileWriter file = new FileWriter(dir)) {
 
 
-            file.write(newJsonString);
+            file.write(jsonString);
             file.flush();
 
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    static void ValidateFilepath(String dir) throws IOException {
+        String pathWithoutFilename = dir.substring(0, dir.lastIndexOf("\\"));
+        Files.createDirectories(Paths.get(pathWithoutFilename));
+    }
+    static String ApplyTemplatesToFilepath(JSONObject templateValues, String str){
+        String newString = str;
+
+        for(Object key : templateValues.keySet().toArray()){
+            newString = newString.replace(key.toString(), templateValues.get(key).toString());
+        }
+
+        return newString;
+    }
+    static String ApplyTemplatesToString(JSONObject templateValues, String str){
+        //cut string up
+        str = str.replace("\\/", "/");
+        String[] splits = str.split("#{2}");
+
+        //apply corrections to string
+        String newStr = "";
+        for(String split : splits){
+            String newSplit = split;
+            if(templateValues.containsKey(split)){
+                newSplit = templateValues.get(split).toString();
+            }
+            newStr = newStr.concat(newSplit);
+        }
+
+        return newStr;
+    }
+
+    static void WriteJson(JSONObject templateValues, String dir) throws IOException {
+        String str = ApplyTemplatesToString(templateValues, ReadJson(templatesDir + dir).toJSONString());
+
+        String newDir = ApplyTemplatesToFilepath(templateValues, generatedDir + dir);
+
+        ValidateFilepath(newDir);
+        WriteJson(str, newDir);
     }
 }
