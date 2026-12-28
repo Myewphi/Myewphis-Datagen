@@ -16,8 +16,6 @@ public class Main {
     public static final String generatedDir = new File("files/generated").getAbsoluteFile().toString();
 
     static void main() throws IOException {
-        System.out.println("Hello, World!");
-
         Object[] templateValuesPaths = Files.find(Path.of(templateValuesDir), Integer.MAX_VALUE,
                 (_, attributes) -> attributes.isRegularFile()).toArray();
         Object[] templatePaths = Files.find(Path.of(templatesDir), Integer.MAX_VALUE,
@@ -27,7 +25,7 @@ public class Main {
             for(Object templatePath : templatePaths){
                 String shortPath = templatePath.toString().replace(templatesDir, "");
                 try {
-                    WriteJson(ReadJson(templateValuesPath.toString()), shortPath);
+                    GenerateFilesFromTemplates(ReadJson(templateValuesPath.toString()), shortPath);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -68,7 +66,7 @@ public class Main {
         String pathWithoutFilename = dir.substring(0, dir.lastIndexOf("\\"));
         Files.createDirectories(Paths.get(pathWithoutFilename));
     }
-    static String ApplyTemplatesToFilepath(JSONObject templateValues, String str){
+    static String ApplyTemplatesToString(JSONObject templateValues, String str){
         String newString = str;
 
         for(Object key : templateValues.keySet().toArray()){
@@ -77,28 +75,11 @@ public class Main {
 
         return newString;
     }
-    static String ApplyTemplatesToString(JSONObject templateValues, String str){
-        //cut string up
-        str = str.replace("\\/", "/");
-        String[] splits = str.split("#{2}");
 
-        //apply corrections to string
-        String newStr = "";
-        for(String split : splits){
-            String newSplit = split;
-            if(templateValues.containsKey(split)){
-                newSplit = templateValues.get(split).toString();
-            }
-            newStr = newStr.concat(newSplit);
-        }
-
-        return newStr;
-    }
-
-    static void WriteJson(JSONObject templateValues, String dir) throws IOException {
+    static void GenerateFilesFromTemplates(JSONObject templateValues, String dir) throws IOException {
         String str = ApplyTemplatesToString(templateValues, ReadJson(templatesDir + dir).toJSONString());
 
-        String newDir = ApplyTemplatesToFilepath(templateValues, generatedDir + dir);
+        String newDir = ApplyTemplatesToString(templateValues, generatedDir + dir);
 
         ValidateFilepath(newDir);
         WriteJson(str, newDir);
