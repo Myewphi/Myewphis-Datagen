@@ -20,6 +20,8 @@ public class Main {
     public static String generatedDir;
 
     static void main() throws IOException {
+        System.out.println("Starting DataGen...");
+
         //grab our config json object or generate it if it does not exist
         File config = new File("config.json").getAbsoluteFile();
         if(!config.exists()){
@@ -28,11 +30,17 @@ public class Main {
             newConfig.put("template_values_filepath", "");
             newConfig.put("gemerated_files_filepath", "");
             WriteJson(newConfig.toJSONString(), config.getAbsolutePath());
+
+            System.out.println("Config file generated! Please configure before running program again.");
+
+            return;
         }
         JSONObject configJson = ReadJson(config.getAbsolutePath());
         templatesDir = configJson.get("templates_filepath").toString();
         templateValuesDir = configJson.get("template_values_filepath").toString();
         generatedDir = configJson.get("generated_files_filepath").toString();
+
+        System.out.println("Config file found...");
 
         //Grab json objects of our templates and template values
         Object[] templateValuesPaths = Files.find(Path.of(templateValuesDir), Integer.MAX_VALUE,
@@ -42,7 +50,13 @@ public class Main {
 
         //go through every template path for every template value and generate our files
         for(Object templateValuesPath : templateValuesPaths){
+
+            System.out.println(templateValuesPath);
+
             for(Object templatePath : templatePaths){
+
+                System.out.println(templatePath);
+
                 String shortPath = templatePath.toString().replace(templatesDir, "");
                 try {
                     GenerateFilesFromTemplates(ReadJson(templateValuesPath.toString()), shortPath);
@@ -51,6 +65,8 @@ public class Main {
                 }
             }
         }
+
+        System.out.println("DataGen Complete!!!");
     }
 
     static JSONObject ReadJson(String dir){
