@@ -1,8 +1,12 @@
 package myewphi;
+import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,7 +32,7 @@ public class Main {
         JSONObject configJson = ReadJson(config.getAbsolutePath());
         templatesDir = configJson.get("templates_filepath").toString();
         templateValuesDir = configJson.get("template_values_filepath").toString();
-        generatedDir = configJson.get("gemerated_files_filepath").toString();
+        generatedDir = configJson.get("generated_files_filepath").toString();
 
         //Grab json objects of our templates and template values
         Object[] templateValuesPaths = Files.find(Path.of(templateValuesDir), Integer.MAX_VALUE,
@@ -90,13 +94,62 @@ public class Main {
 
         return newString;
     }
+    static BufferedImage ApplyTemplatesToImage(JSONArray palettePaths, BufferedImage img) throws IOException {
+        //iterate through every pixel by going through every x and y in width and height
+        for(int x = 0; x < img.getWidth(); x++){
+            for(int y = 0; y < img.getHeight(); y++){
+                //iterate through every palette using palette paths
+                for(Object palettePath : palettePaths){
+                    BufferedImage palette = ImageIO.read(new File((String) palettePath));
+
+                    //match colors of palette to currently selected pixel to see if we should recolor
+                    for(int i = 0; i < palette.getWidth(); i++){
+                        if(palette.getRGB(i, 0) == img.getRGB(x, y)){
+                            img.setRGB(x, y, palette.getRGB(i, 1));
+                            //once we find a color to swap, we no longer need to iterate through the rest of the palette
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        return img;
+    }
 
     static void GenerateFilesFromTemplates(JSONObject templateValues, String dir) throws IOException {
-        String str = ApplyTemplatesToString(templateValues, ReadJson(templatesDir + dir).toJSONString());
 
-        String newDir = ApplyTemplatesToString(templateValues, generatedDir + dir);
+        String newDir = ApplyTemplatesToString((JSONObject) templateValues.get("values"), generatedDir + dir);
 
-        ValidateFilepath(newDir);
-        WriteJson(str, newDir);
+        String fileType = dir.substring(dir.lastIndexOf(".") + 1);
+
+        switch(fileType){
+            case "json" -> {
+                String jsonString = ReadJson(templatesDir + dir).toJSONString();
+                String str = ApplyTemplatesToString((JSONObject) templateValues.get("values"), jsonString);
+
+                //if templates apply no changes, skip this file
+                if(jsonString.equals(str) && newDir.equals(generatedDir + dir)){
+                    return;
+                }
+
+                ValidateFilepath(newDir);
+                WriteJson(str, newDir);
+            }
+            case "png" -> {
+                //if no changes to filepath, skip this file
+                if(newDir.equals(generatedDir + dir)){
+                    return;
+                }
+
+                BufferedImage image = ImageIO.read(new File(templatesDir + dir));
+
+                ValidateFilepath(newDir);
+                ImageIO.write(ApplyTemplatesToImage((JSONArray) templateValues.get("palettes"), image), "png", new File(newDir));
+            }
+            default -> {
+                //if not applicable filetype, do nothing
+            }
+        }
     }
 }
